@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Azan AC Parts | Complete AC Store</title>
+
+<style>
+
+.shop-tools {
+  background: #111;
+  padding: 25px;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.shop-tools input,
+.shop-tools select {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  background: #222;
+  color: white;
+  border: 1px solid #80651e;
+  border-radius: 5px;
+}
+
+.shop-tools button {
+  background: #d4af37;
+  color: black;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.shop-tools label {
+  color: #d4af37;
+  display: block;
+  margin-top: 10px;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root {
+    --gold:#d4af37;
+    --black:#090909;
+}
+
+body {
+    background:var(--black);
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+header {
+    background:#111;
+    border-bottom:1px solid var(--gold);
+    padding:20px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo {
+    color:var(--gold);
+    font-size:23px;
+    font-weight:bold;
+}
+
+nav {
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+nav a {
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+}
+
+nav a:hover {
+    color:var(--gold);
+}
+
+.hero {
+    min-height:400px;
+    padding:80px 8%;
+    display:flex;
+    align-items:center;
+    background:radial-gradient(circle at right,#5b4519,#16120a 35%,#090909 75%);
+}
+
+.hero h1 {
+    color:var(--gold);
+    font-size:clamp(38px,7vw,65px);
+    margin-bottom:20px;
+}
+
+.hero p {
+    color:#ccc;
+    line-height:1.8;
+    margin-bottom:25px;
+    max-width:600px;
+}
+
+.btn {
+    display:inline-block;
+    background:var(--gold);
+    color:#090909;
+    padding:13px 23px;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:4px;
+}
+
+section {
+    padding:65px 6%;
+}
+
+.heading {
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.heading h2 {
+    color:var(--gold);
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.heading p {
+    color:#aaa;
+}
+
+.products {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:20px;
+}
+
+.product {
+    background:#151515;
+    border:1px solid #57451c;
+    border-radius:8px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.product:hover {
+    transform:translateY(-5px);
+    border-color:var(--gold);
+}
+
+.product img {
+    width:100%;
+    height:165px;
+    object-fit:contain;
+    background:#211c10;
+    padding:12px;
+}
+
+.product-info {
+    padding:17px;
+}
+
+.product h3 {
+    color:var(--gold);
+    margin-bottom:10px;
+}
+
+.product p {
+    color:#aaa;
+    font-size:13px;
+    line-height:1.6;
+    min-height:40px;
+}
+
+.price {
+    margin:14px 0;
+    color:white;
+    font-weight:bold;
+}
+
+.order {
+    display:block;
+    background:var(--gold);
+    color:#090909;
+    text-align:center;
+    padding:11px;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:4px;
+}
+
+.about {
+    background:#121212;
+    text-align:center;
+}
+
+.about p {
+    color:#bbb;
+    max-width:750px;
+    margin:auto;
+    line-height:1.9;
+}
+
+.contact {
+    text-align:center;
+}
+
+.contact p {
+    color:#bbb;
+    margin:15px 0 25px;
+}
+
+footer {
+    background:#050505;
+    border-top:1px solid var(--gold);
+    padding:25px;
+    text-align:center;
+    color:#aaa;
+}
+
+footer span {
+    color:var(--gold);
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content:center;
+    }
+
+    nav {
+        justify-content:center;
+    }
+
+    .hero {
+        min-height:350px;
+        padding:60px 7%;
+    }
+
+    section {
+        padding:50px 5%;
+    }
+
+    .heading h2 {
+        font-size:26px;
+    }
+
+    .products {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+    }
+
+    .product img {
+        height:125px;
+    }
+
+    .product-info {
+        padding:12px;
+    }
+
+    .product h3 {
+        font-size:15px;
+    }
+
+    .product p {
+        font-size:12px;
+    }
+}
+</style>
+</head>
+<script>
+<script>
+
+function hello() {
+    alert("Welcome to Azan AC Parts!");
+}
+
+const searchInput = document.getElementById("searchInput");
+const brandFilter = document.getElementById("brandFilter");
+const categoryFilter = document.getElementById("categoryFilter");
+
+function filterProducts() {
+  const search = searchInput.value.toLowerCase();
+  const brand = brandFilter.value.toLowerCase();
+  const category = categoryFilter.value.toLowerCase();
+
+  const products = document.querySelectorAll(".product");
+  let count = 0;
+
+  products.forEach(product => {
+    const name = product.querySelector("h3").textContent.toLowerCase();
+
+    const productBrand =
+      (product.dataset.brand || "").toLowerCase();
+
+    const productCategory =
+      (product.dataset.category || "").toLowerCase();
+
+    const matchSearch = name.includes(search);
+
+    const matchBrand =
+      brand === "all" || productBrand === brand;
+
+    const matchCategory =
+      category === "all" || productCategory === category;
+
+    const show =
+      matchSearch && matchBrand && matchCategory;
+
+    product.style.display = show ? "" : "none";
+
+    if (show) count++;
+  });
+
+  document.getElementById("resultCount").textContent =
+    "Products Found: " + count;
+}
+
+function resetFilters() {
+  searchInput.value = "";
+  brandFilter.value = "all";
+  categoryFilter.value = "all";
+  filterProducts();
+}
+
+searchInput.addEventListener("input", filterProducts);
+brandFilter.addEventListener("change", filterProducts);
+categoryFilter.addEventListener("change", filterProducts);
+
+filterProducts();
+
+</script>
+
+
+<body>
+
+<header>
+    <div class="logo">AZAN AC PARTS</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div>
+        <h1>AZAN AC PARTS</h1>
+        <p>
+            Your Complete Air Conditioning Spare Parts Store.
+            Quality AC components, installation accessories
+            and replacement parts at competitive prices.
+        </p>
+        <a href="#products" class="btn">Explore All Parts</a>
+    </div>
+</div>
+
+<section id="products">
+
+<div class="heading">
+    <h2>Complete AC Spare Parts</h2>
+    <p>Explore Our AC Parts Collection</p>
+</div>
+
+<div class="products" id="product-list">
+
+<!-- Cooling System -->
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Compressor" alt="AC Compressor">
+<div class="product-info">
+<h3>AC Compressor</h3>
+<p>Replacement compressor components.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923190106880?text=AC%20Compressor">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Condenser+Coil" alt="Condenser Coil">
+<div class="product-info">
+<h3>Condenser Coil</h3>
+<p>Outdoor unit heat exchanger.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923190106880?text=Condenser%20Coil">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Evaporator+Coil" alt="Evaporator Coil">
+<div class="product-info">
+<h3>Evaporator Coil</h3>
+<p>Indoor cooling coil parts.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923190106880?text=Evaporator%20Coil">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Expansion+Valve" alt="Expansion Valve">
+<div class="product-info">
+<h3>Expansion Valve</h3>
+<p>Refrigerant control component.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923190106880?text=Expansion%20Valve">Order Now</a>
+</div></div>
+
+<!-- Electrical Parts -->
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=PCB+Board" alt="PCB Board">
+<div class="product-info">
+<h3>PCB Board</h3>
+<p>AC electronic control boards.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923190106880?text=PCB%20Board">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Capacitor" alt="Capacitor">
+<div class="product-info">
+<h3>Capacitor</h3>
+<p>AC starting and running capacitors.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923190106880?text=Capacitor">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Contactor" alt="Contactor">
+<div class="product-info">
+<h3>Contactor</h3>
+<p>Electrical switching components.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923190106880?text=Contactor">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Relay" alt="Relay">
+<div class="product-info">
+<h3>Relay</h3>
+<p>AC electrical relay components.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923190106880?text=Relay">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Fuse" alt="Fuse">
+<div class="product-info">
+<h3>Fuse</h3>
+<p>Electrical protection components.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923190106880?text=Fuse">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Sensor" alt="AC Sensor">
+<div class="product-info">
+<h3>Temperature Sensor</h3>
+<p>Room and coil temperature sensors.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923190106880?text=Temperature%20Sensor">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Display+Board" alt="Display Board">
+<div class="product-info">
+<h3>Display Board</h3>
+<p>Indoor display and indicator boards.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923190106880
+?text=Display%20Board">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Terminal+Block" alt="Terminal Block">
+<div class="product-info">
+<h3>Terminal Block</h3>
+<p>Electrical connection components.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=Terminal%20Block">Order Now</a>
+</div></div>
+
+<!-- Motors and Fans -->
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Fan+Motor" alt="Fan Motor">
+<div class="product-info">
+<h3>Fan Motor</h3>
+<p>Indoor and outdoor fan motors.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=Fan%20Motor">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Blower+Motor" alt="Blower Motor">
+<div class="product-info">
+<h3>Blower Motor</h3>
+<p>Indoor air circulation motors.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=Blower%20Motor">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Fan+Blade" alt="Fan Blade">
+<div class="product-info">
+<h3>Fan Blade</h3>
+<p>Outdoor fan replacement blades.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=Fan%20Blade">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Swing+Motor" alt="Swing Motor">
+<div class="product-info">
+<h3>Swing Motor</h3>
+<p>Air direction control motor.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=Swing%20Motor">Order Now</a>
+</div></div>
+
+<!-- Accessories -->
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=AC+Remote" alt="AC Remote">
+<div class="product-info">
+<h3>AC Remote</h3>
+<p>Universal and compatible remotes.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=AC%20Remote">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Copper+Pipe" alt="Copper Pipe">
+<div class="product-info">
+<h3>Copper Pipe</h3>
+<p>AC copper tubing in different sizes.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=Copper%20Pipe">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Drain+Pipe" alt="Drain Pipe">
+<div class="product-info">
+<h3>Drain Pipe</h3>
+<p>AC water drainage pipe.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=Drain%20Pipe">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Insulation" alt="Insulation">
+<div class="product-info">
+<h3>Pipe Insulation</h3>
+<p>AC pipe insulation materials.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=Pipe%20Insulation">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Filter" alt="AC Filter">
+<div class="product-info">
+<h3>Air Filter</h3>
+<p>Replacement AC air filters.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=Air%20Filter">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=AC+Brackets" alt="AC Brackets">
+<div class="product-info">
+<h3>AC Brackets</h3>
+<p>Outdoor unit support brackets.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=AC%20Brackets">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Copper+Fittings" alt="Copper Fittings">
+<div class="product-info">
+<h3>Copper Fittings</h3>
+<p>AC pipe connectors and fittings.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=Copper%20Fittings">Order Now</a>
+</div></div>
+
+<div class="product">
+<img src="https://placehold.co/400x250/211c10/d4af37?text=Insulation+Tape" alt="Insulation Tape">
+<div class="product-info">
+<h3>Insulation Tape</h3>
+<p>AC installation insulation tape.</p>
+<div class="price">Contact for Price</div>
+<a class="order" href="https://wa.me/923XXXXXXXXX?text=Insulation%20Tape">Order Now</a>
+</div></div>
+
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="heading">
+<h2>About Azan AC Parts</h2>
+</div>
+<p>
+Azan AC Parts is your online destination for
+air conditioning spare parts and accessories.
+We aim to provide quality products and
+reliable customer service.
+</p>
+</section>
+
+<section class="contact" id="contact">
+<div class="heading">
+<h2>Contact Us</h2>
+<p>For product availability and prices.</p>
+</div>
+<a class="btn"
+href="https://wa.me/923XXXXXXXXX?text=Hello%20Azan%20AC%20Parts">
+WhatsApp Us
+</a>
+</section>
+
+<footer>
+© 2026 <span>Azan AC Parts</span> | All Rights Reserved
+</footer>
+
+</body>
+</html>
